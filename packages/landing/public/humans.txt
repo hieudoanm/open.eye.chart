@@ -1,0 +1,9 @@
+/* TEAM */
+Project: open.eye.chart
+Site: https://hieudoanm.github.io/open.eye.chart/
+Source: https://github.com/hieudoanm/open.eye.chart
+
+/* SITE */
+Last update: 2026/12/31
+Language: English
+Doctype: HTML5

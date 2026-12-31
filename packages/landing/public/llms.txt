@@ -1,0 +1,7 @@
+# Open Eye Chart
+
+> A native Rust desktop app that renders calibrated Snellen, ETDRS and logMAR eye charts — optotypes sized in millimetres from exact visual-angle math, for honest self-testing at home. Not a diagnostic device. Free, open source, no accounts, no telemetry.
+
+- Site: https://hieudoanm.github.io/open.eye.chart/
+- Source: https://github.com/hieudoanm/open.eye.chart
+- License: MIT
