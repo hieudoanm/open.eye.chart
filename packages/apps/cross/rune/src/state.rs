@@ -154,11 +154,13 @@ impl State {
     }
 
     pub fn score_logmar(&mut self, correct: u8) {
-        self.logmar_scores.insert(self.current_logmar, correct.min(5));
+        self.logmar_scores
+            .insert(self.current_logmar, correct.min(5));
     }
 
     pub fn answer_tumbling(&mut self, direction: Direction) {
-        self.tumbling_answers.insert(self.current_tumbling, direction);
+        self.tumbling_answers
+            .insert(self.current_tumbling, direction);
     }
 
     pub fn snellen_line(&self) -> &SnellenLine {

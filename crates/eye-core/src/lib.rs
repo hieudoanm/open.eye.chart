@@ -31,15 +31,11 @@ impl ChartKind {
 
     pub const fn description(self) -> &'static str {
         match self {
-            Self::Snellen => {
-                "Classic letter chart from 20/200 to 20/10 for quick screening."
-            }
+            Self::Snellen => "Classic letter chart from 20/200 to 20/10 for quick screening.",
             Self::LogMAR => {
                 "Five letters per line with logarithmic spacing and per-letter scoring."
             }
-            Self::TumblingE => {
-                "Direction-based E optotypes for non-readers and children."
-            }
+            Self::TumblingE => "Direction-based E optotypes for non-readers and children.",
         }
     }
 }
@@ -139,16 +135,56 @@ pub struct TumblingELine {
 }
 
 pub const SNELLEN_SPECS: &[LineSpec] = &[
-    LineSpec { size: 144.0, count: 1, label: "20/200" },
-    LineSpec { size: 96.0, count: 2, label: "20/100" },
-    LineSpec { size: 72.0, count: 3, label: "20/70" },
-    LineSpec { size: 51.0, count: 4, label: "20/50" },
-    LineSpec { size: 40.0, count: 5, label: "20/40" },
-    LineSpec { size: 29.0, count: 6, label: "20/30" },
-    LineSpec { size: 22.0, count: 7, label: "20/25" },
-    LineSpec { size: 18.0, count: 8, label: "20/20" },
-    LineSpec { size: 13.0, count: 9, label: "20/15" },
-    LineSpec { size: 10.0, count: 10, label: "20/10" },
+    LineSpec {
+        size: 144.0,
+        count: 1,
+        label: "20/200",
+    },
+    LineSpec {
+        size: 96.0,
+        count: 2,
+        label: "20/100",
+    },
+    LineSpec {
+        size: 72.0,
+        count: 3,
+        label: "20/70",
+    },
+    LineSpec {
+        size: 51.0,
+        count: 4,
+        label: "20/50",
+    },
+    LineSpec {
+        size: 40.0,
+        count: 5,
+        label: "20/40",
+    },
+    LineSpec {
+        size: 29.0,
+        count: 6,
+        label: "20/30",
+    },
+    LineSpec {
+        size: 22.0,
+        count: 7,
+        label: "20/25",
+    },
+    LineSpec {
+        size: 18.0,
+        count: 8,
+        label: "20/20",
+    },
+    LineSpec {
+        size: 13.0,
+        count: 9,
+        label: "20/15",
+    },
+    LineSpec {
+        size: 10.0,
+        count: 10,
+        label: "20/10",
+    },
 ];
 
 pub const TUMBLING_E_SPECS: &[LineSpec] = SNELLEN_SPECS;
@@ -162,29 +198,97 @@ pub struct LogMARSpec {
 }
 
 pub const LOGMAR_SPECS: &[LogMARSpec] = &[
-    LogMARSpec { size: 144.0, logmar: "1.0", snellen: "20/200", score: 1.0 },
-    LogMARSpec { size: 112.0, logmar: "0.9", snellen: "20/160", score: 0.9 },
-    LogMARSpec { size: 88.0, logmar: "0.8", snellen: "20/125", score: 0.8 },
-    LogMARSpec { size: 67.0, logmar: "0.7", snellen: "20/100", score: 0.7 },
-    LogMARSpec { size: 51.0, logmar: "0.6", snellen: "20/80", score: 0.6 },
-    LogMARSpec { size: 40.0, logmar: "0.5", snellen: "20/63", score: 0.5 },
-    LogMARSpec { size: 30.0, logmar: "0.4", snellen: "20/50", score: 0.4 },
-    LogMARSpec { size: 22.0, logmar: "0.3", snellen: "20/40", score: 0.3 },
-    LogMARSpec { size: 18.0, logmar: "0.2", snellen: "20/32", score: 0.2 },
-    LogMARSpec { size: 13.0, logmar: "0.1", snellen: "20/25", score: 0.1 },
-    LogMARSpec { size: 10.0, logmar: "0.0", snellen: "20/20", score: 0.0 },
-    LogMARSpec { size: 7.0, logmar: "-0.1", snellen: "20/16", score: -0.1 },
-    LogMARSpec { size: 6.0, logmar: "-0.2", snellen: "20/12", score: -0.2 },
-    LogMARSpec { size: 4.0, logmar: "-0.3", snellen: "20/10", score: -0.3 },
+    LogMARSpec {
+        size: 144.0,
+        logmar: "1.0",
+        snellen: "20/200",
+        score: 1.0,
+    },
+    LogMARSpec {
+        size: 112.0,
+        logmar: "0.9",
+        snellen: "20/160",
+        score: 0.9,
+    },
+    LogMARSpec {
+        size: 88.0,
+        logmar: "0.8",
+        snellen: "20/125",
+        score: 0.8,
+    },
+    LogMARSpec {
+        size: 67.0,
+        logmar: "0.7",
+        snellen: "20/100",
+        score: 0.7,
+    },
+    LogMARSpec {
+        size: 51.0,
+        logmar: "0.6",
+        snellen: "20/80",
+        score: 0.6,
+    },
+    LogMARSpec {
+        size: 40.0,
+        logmar: "0.5",
+        snellen: "20/63",
+        score: 0.5,
+    },
+    LogMARSpec {
+        size: 30.0,
+        logmar: "0.4",
+        snellen: "20/50",
+        score: 0.4,
+    },
+    LogMARSpec {
+        size: 22.0,
+        logmar: "0.3",
+        snellen: "20/40",
+        score: 0.3,
+    },
+    LogMARSpec {
+        size: 18.0,
+        logmar: "0.2",
+        snellen: "20/32",
+        score: 0.2,
+    },
+    LogMARSpec {
+        size: 13.0,
+        logmar: "0.1",
+        snellen: "20/25",
+        score: 0.1,
+    },
+    LogMARSpec {
+        size: 10.0,
+        logmar: "0.0",
+        snellen: "20/20",
+        score: 0.0,
+    },
+    LogMARSpec {
+        size: 7.0,
+        logmar: "-0.1",
+        snellen: "20/16",
+        score: -0.1,
+    },
+    LogMARSpec {
+        size: 6.0,
+        logmar: "-0.2",
+        snellen: "20/12",
+        score: -0.2,
+    },
+    LogMARSpec {
+        size: 4.0,
+        logmar: "-0.3",
+        snellen: "20/10",
+        score: -0.3,
+    },
 ];
 
 pub const SNELLEN_LETTERS: &[char] = &[
     'C', 'D', 'E', 'F', 'H', 'K', 'L', 'N', 'O', 'P', 'R', 'S', 'T', 'U', 'V',
 ];
 
-pub const LOGMAR_LETTERS: &[char] = &[
-    'C', 'D', 'E', 'F', 'H', 'K', 'N', 'P', 'R', 'S', 'V', 'Z',
-];
+pub const LOGMAR_LETTERS: &[char] = &['C', 'D', 'E', 'F', 'H', 'K', 'N', 'P', 'R', 'S', 'V', 'Z'];
 
 fn random_letters(rng: &mut XorShift, count: usize, pool: &[char]) -> String {
     (0..count)
@@ -241,9 +345,9 @@ pub fn logmar_total(lines: &[LogMARLine], scores: &HashMap<usize, u8>) -> f32 {
     scores
         .iter()
         .filter_map(|(index, correct)| {
-            lines.get(*index).map(|line| {
-                line.score - (f32::from(*correct) * 0.02 - 0.1)
-            })
+            lines
+                .get(*index)
+                .map(|line| line.score - (f32::from(*correct) * 0.02 - 0.1))
         })
         .sum()
 }
@@ -255,16 +359,17 @@ pub fn tumbling_correct_count(
     answers
         .iter()
         .filter(|(index, answer)| {
-            lines
-                .get(**index)
-                .and_then(|line| line.directions.first())
-                == Some(answer)
+            lines.get(**index).and_then(|line| line.directions.first()) == Some(answer)
         })
         .count()
 }
 
 pub fn spaced_letters(letters: &str) -> String {
-    letters.chars().collect::<Vec<_>>().join(" ")
+    letters
+        .chars()
+        .map(|letter| letter.to_string())
+        .collect::<Vec<_>>()
+        .join(" ")
 }
 
 #[cfg(test)]
@@ -284,9 +389,11 @@ mod tests {
         assert_eq!(snellen[0].letters.len(), 1);
         assert_eq!(snellen[9].letters.len(), 10);
         assert!(logmar.iter().all(|line| line.letters.len() == 5));
-        assert!(tumbling
-            .iter()
-            .all(|line| line.directions.len() == line.count));
+        assert!(
+            tumbling
+                .iter()
+                .all(|line| line.directions.len() == line.count)
+        );
     }
 
     #[test]

@@ -85,16 +85,16 @@ jobs:
             target
           key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock') }}
 
-      - name: Check for app crate
-        id: app
-        run: echo "exists=$(test -f packages/apps/cross/rune/Cargo.toml && echo true || echo false)" >> "$GITHUB_OUTPUT"
-
       - name: Package OpenEyeChart.app
-        if: steps.app.outputs.exists == 'true'
-        run: ./scripts/package-app.sh
+        run: |
+          if [ ! -f packages/apps/cross/rune/Cargo.toml ]; then
+            echo "app crate not yet scaffolded — skipping packaging"
+            exit 0
+          fi
+          ./scripts/package-app.sh
 
       - name: Upload artifact
-        if: steps.app.outputs.exists == 'true'
+        if: hashFiles('packages/apps/cross/rune/Cargo.toml') != ''
         uses: actions/upload-artifact@v7.0.2
         with:
           name: open-eye-chart-macos-arm64
@@ -139,20 +139,16 @@ jobs:
       - name: Clippy
         run: cargo clippy --workspace --all-targets -- -D warnings
 
-      - name: Check for app crate
-        id: app
-        run: echo "exists=$(test -f packages/apps/cross/rune/Cargo.toml && echo true || echo false)" >> "$GITHUB_OUTPUT"
-
       - name: Install Rust target ${{ matrix.target }}
-        if: steps.app.outputs.exists == 'true'
+        if: hashFiles('packages/apps/cross/rune/Cargo.toml') != ''
         run: ovm component add --target "${{ matrix.target }}"
       - name: Build open-eye-chart.exe
-        if: steps.app.outputs.exists == 'true'
+        if: hashFiles('packages/apps/cross/rune/Cargo.toml') != ''
         run: |
           cargo build --release -p open-eye-chart --target ${{ matrix.target }}
 
       - name: Checksum
-        if: steps.app.outputs.exists == 'true'
+        if: hashFiles('packages/apps/cross/rune/Cargo.toml') != ''
         shell: pwsh
         run: |
           $exe = "target/${{ matrix.target }}/release/open-eye-chart.exe"
@@ -162,7 +158,7 @@ jobs:
           Copy-Item $exe $out
 
       - name: Upload artifact
-        if: steps.app.outputs.exists == 'true'
+        if: hashFiles('packages/apps/cross/rune/Cargo.toml') != ''
         uses: actions/upload-artifact@v7.0.2
         with:
           name: open-eye-chart-windows-${{ matrix.arch }}

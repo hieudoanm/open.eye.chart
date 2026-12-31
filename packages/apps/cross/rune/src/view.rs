@@ -30,7 +30,11 @@ fn metric(k: &Kit, title: &'static str, value: impl Into<String>) -> El {
     col()
         .items_center()
         .gap(2.0)
-        .child(text(title.to_uppercase()).font(k.ty.caption()).color(k.c.text_faint))
+        .child(
+            text(title.to_uppercase())
+                .font(k.ty.caption())
+                .color(k.c.text_faint),
+        )
         .child(
             text(value.into())
                 .font(k.ty.body_medium)
@@ -126,9 +130,8 @@ fn chart_switcher(s: &State, k: &Kit) -> El {
         )
 }
 
-fn meta_separator(k: &Kit) -> El {
-    el()
-        .size(1.0, 28.0)
+fn meta_separator(_k: &Kit) -> El {
+    el().size(1.0, 28.0)
         .fill(theme::with_alpha(theme::accent(), 0.28))
         .key("meta-separator")
         .shrink()
@@ -149,34 +152,43 @@ fn chart_frame(children: Vec<El>, k: &Kit) -> El {
 }
 
 fn chart_title(kind: ChartKind, k: &Kit) -> El {
-    row()
-        .w_full()
-        .justify_center()
-        .child(
-            text(format!("{} Visual Acuity Chart", kind.short_title()).to_uppercase())
-                .font(k.ty.caption().tracking(1.4))
-                .color(theme::with_alpha(theme::accent(), 0.72)),
-        )
+    row().w_full().justify_center().child(
+        text(format!("{} Visual Acuity Chart", kind.short_title()).to_uppercase())
+            .font(k.ty.caption().tracking(1.4))
+            .color(theme::with_alpha(theme::accent(), 0.72)),
+    )
 }
 
-fn divider(k: &Kit) -> El {
+fn divider(_k: &Kit) -> El {
     row()
         .w(220.0)
         .items_center()
         .gap(8.0)
-        .child(el().grow(1.0).h(1.0).fill(theme::with_alpha(theme::accent(), 0.24)))
+        .child(
+            el().grow(1.0)
+                .h(1.0)
+                .fill(theme::with_alpha(theme::accent(), 0.24)),
+        )
         .child(el().size(5.0, 5.0).radius(999.0).fill(theme::accent()))
-        .child(el().grow(1.0).h(1.0).fill(theme::with_alpha(theme::accent(), 0.24)))
+        .child(
+            el().grow(1.0)
+                .h(1.0)
+                .fill(theme::with_alpha(theme::accent(), 0.24)),
+        )
         .key("divider")
 }
 
 fn reveal_button(s: &State, k: &Kit) -> El {
-    Button::new(if s.revealed { "Hide answer" } else { "Reveal answer" })
-        .variant(ButtonVariant::Outline)
-        .control_size(ControlSize::Small)
-        .on_press(|s: &mut State| s.toggle_reveal())
-        .build(k)
-        .key("reveal")
+    Button::new(if s.revealed {
+        "Hide answer"
+    } else {
+        "Reveal answer"
+    })
+    .variant(ButtonVariant::Outline)
+    .control_size(ControlSize::Small)
+    .on_press(|s: &mut State| s.toggle_reveal())
+    .build(k)
+    .key("reveal")
 }
 
 fn snellen_body(s: &State, k: &Kit) -> El {
@@ -198,9 +210,18 @@ fn snellen_body(s: &State, k: &Kit) -> El {
                 .gap(14.0)
                 .child(metric(k, "Snellen", line.label))
                 .child(meta_separator(k))
-                .child(metric(k, "Line", format!("{} / {}", s.current_snellen + 1, s.snellen.len()))),
+                .child(metric(
+                    k,
+                    "Line",
+                    format!("{} / {}", s.current_snellen + 1, s.snellen.len()),
+                )),
             divider(k),
-            col().w_full().center().child(optotype).grow(1.0).flex_basis(0.0),
+            col()
+                .w_full()
+                .center()
+                .child(optotype)
+                .grow(1.0)
+                .flex_basis(0.0),
             col().w_full().center().gap(10.0).child(reveal_button(s, k)),
             el().grow(1.0),
         ],
@@ -249,9 +270,18 @@ fn logmar_body(s: &State, k: &Kit) -> El {
                 .child(meta_separator(k))
                 .child(metric(k, "Snellen", line.snellen))
                 .child(meta_separator(k))
-                .child(metric(k, "Line", format!("{} / {}", s.current_logmar + 1, s.logmar.len()))),
+                .child(metric(
+                    k,
+                    "Line",
+                    format!("{} / {}", s.current_logmar + 1, s.logmar.len()),
+                )),
             divider(k),
-            col().w_full().center().child(optotype).grow(1.0).flex_basis(0.0),
+            col()
+                .w_full()
+                .center()
+                .child(optotype)
+                .grow(1.0)
+                .flex_basis(0.0),
             col()
                 .w_full()
                 .center()
@@ -311,7 +341,10 @@ fn direction_pad(s: &State, k: &Kit) -> El {
 
 fn tumbling_body(s: &State, k: &Kit) -> El {
     let line = s.tumbling_line();
-    let mut optotypes = row().items_center().justify_center().gap((line.size * 0.32).max(6.0));
+    let mut optotypes = row()
+        .items_center()
+        .justify_center()
+        .gap((line.size * 0.32).max(6.0));
     for direction in &line.directions {
         optotypes = optotypes.child(
             text("E")
@@ -334,7 +367,6 @@ fn tumbling_body(s: &State, k: &Kit) -> El {
                         text(direction.label())
                             .font(k.ty.body_medium)
                             .color(theme::accent_hot())
-                            .into()
                     })
                     .collect::<Vec<El>>(),
             ),
@@ -353,9 +385,18 @@ fn tumbling_body(s: &State, k: &Kit) -> El {
                 .gap(14.0)
                 .child(metric(k, "Snellen", line.label))
                 .child(meta_separator(k))
-                .child(metric(k, "Line", format!("{} / {}", s.current_tumbling + 1, s.tumbling.len()))),
+                .child(metric(
+                    k,
+                    "Line",
+                    format!("{} / {}", s.current_tumbling + 1, s.tumbling.len()),
+                )),
             divider(k),
-            col().w_full().center().child(optotypes).grow(1.0).flex_basis(0.0),
+            col()
+                .w_full()
+                .center()
+                .child(optotypes)
+                .grow(1.0)
+                .flex_basis(0.0),
             controls,
             el().grow(1.0),
         ],
@@ -389,8 +430,7 @@ fn dots(s: &State, k: &Kit) -> El {
         };
         let size = if index == current { 8.0 } else { 6.0 };
         dots = dots.child(
-            el()
-                .size(size, size)
+            el().size(size, size)
                 .radius(999.0)
                 .fill(color)
                 .on_press(move |s: &mut State| s.go_to(index))
