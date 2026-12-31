@@ -1,0 +1,5 @@
+# Headless capture output — regenerate, never commit
+e2e/screenshots/
+
+# Per-crate build artifacts when built standalone
+/target

@@ -1,0 +1,2 @@
+# Per-crate build artifacts when built standalone
+/target
