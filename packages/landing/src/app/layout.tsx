@@ -55,9 +55,9 @@ const themeScript = `(() => {
   try {
     const stored = localStorage.getItem('theme');
     const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    document.documentElement.dataset.theme = stored || (dark ? '@open.eye.chart/workspace-dark' : '@open.eye.chart/workspace-light');
+    document.documentElement.dataset.theme = stored || (dark ? 'open-eye-chart-dark' : 'open-eye-chart-light');
   } catch {
-    document.documentElement.dataset.theme = '@open.eye.chart/workspace-light';
+    document.documentElement.dataset.theme = 'open-eye-chart-light';
   }
 })();`;
 
@@ -67,7 +67,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-theme="@open.eye.chart/workspace-light">
+    <html lang="en" data-theme="open-eye-chart-light">
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

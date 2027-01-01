@@ -14,7 +14,7 @@ const BUILD_COMMANDS = [
   'git clone https://github.com/hieudoanm/open.eye.chart.git',
   'cd open.eye.chart',
   'cargo test --workspace',
-  'cargo run -p @open.eye.chart/workspace',
+  'cargo run -p open-eye-chart',
 ];
 
 export const HowItWorks = () => (

@@ -1,5 +1,5 @@
 [package]
-name = "@open.eye.chart/workspace"
+name = "open-eye-chart"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

@@ -8,14 +8,14 @@ trackpad use is never intercepted.
 
 ### Assets
 
-- `@open.eye.chart/workspace-macos-arm64.dmg` — macOS Apple Silicon, macOS 14 or
+- `open-eye-chart-macos-arm64.dmg` — macOS Apple Silicon, macOS 14 or
   newer.
-- `@open.eye.chart/workspace-macos-x86_64.dmg` — macOS Intel, macOS 14 or newer.
+- `open-eye-chart-macos-x86_64.dmg` — macOS Intel, macOS 14 or newer.
 
   Open the dmg, move `Open Eye Chart.app` to `/Applications`. Early builds
   are unsigned: right-click → Open on first launch.
 
-- `@open.eye.chart/workspace-windows-x86_64.exe` — Windows x86_64 **preview,
+- `open-eye-chart-windows-x86_64.exe` — Windows x86_64 **preview,
   control-only**. Volume/brightness control is implemented, but trackpad capture
   is not: precision touchpads never expose raw contacts to user-mode Windows
   apps, so gestures do not work yet — see `docs/13-research-appendix.md` for the

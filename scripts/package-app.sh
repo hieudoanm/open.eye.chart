@@ -18,7 +18,7 @@ triple_for() {
 for ARCH in "${ARCHES[@]}"; do
   TRIPLE="$(triple_for "$ARCH")"
   APP="$DIST/stage-$ARCH/OpenEyeChart.app"
-  DMG="$DIST/@open.eye.chart/workspace-macos-$ARCH.dmg"
+  DMG="$DIST/open-eye-chart-macos-$ARCH.dmg"
 
   # rustup on PATH may manage a different RUSTUP_HOME than the cargo/rustc
   # shims dispatch into (notably ovm's ~/.ovm/rustup-home); ovm component add
@@ -28,11 +28,11 @@ for ARCH in "${ARCHES[@]}"; do
   else
     rustup target add "$TRIPLE"
   fi
-  cargo build --release -p @open.eye.chart/workspace --target "$TRIPLE"
+  cargo build --release -p open-eye-chart --target "$TRIPLE"
 
   rm -rf "$APP" "$DMG" "$DMG.sha256" "$DIST/dmg-staging-$ARCH"
   mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-  cp "$ROOT/target/$TRIPLE/release/@open.eye.chart/workspace" "$APP/Contents/MacOS/OpenEyeChart"
+  cp "$ROOT/target/$TRIPLE/release/open-eye-chart" "$APP/Contents/MacOS/OpenEyeChart"
   cp "$ROOT/packages/apps/cross/rune/OpenEyeChart.icns" "$APP/Contents/Resources/OpenEyeChart.icns"
   chmod +x "$APP/Contents/MacOS/OpenEyeChart"
 

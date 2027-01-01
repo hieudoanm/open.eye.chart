@@ -26,7 +26,7 @@ pnpm e2e:screenshots     # capture screenshots/ from the built out/ export
   always rendered and CSS keyed off `html[data-theme]` picks the visible one, so
   there is no client state, no effect, no hydration mismatch.
 - `src/app/globals.css` — Tailwind v4 import + the custom DaisyUI
-  `@open.eye.chart/workspace-light`/`@open.eye.chart/workspace-dark` themes + smooth-scroll rules.
+  `open-eye-chart-light`/`open-eye-chart-dark` themes + smooth-scroll rules.
 - `e2e/screenshots.mjs` — playwright capture of `out/` into `screenshots/`
   (strips the `/open.eye.chart` basePath when serving locally).
 - `public/` — branding synced from `assets/branding` (`logo.svg`, `og.png`, …).
@@ -43,11 +43,11 @@ pnpm e2e:screenshots     # capture screenshots/ from the built out/ export
   Buttons and fields are fully rounded (`--radius-field: 100rem`). Never use
   `btn-outline` — `btn-primary` for the main action, `btn-neutral` or
   `btn-ghost` for secondary.
-- Themes are `@open.eye.chart/workspace-light` (default) and `@open.eye.chart/workspace-dark`; the
+- Themes are `open-eye-chart-light` (default) and `open-eye-chart-dark`; the
   toggle persists the choice in `localStorage` under `theme`, and the inline
   script in `layout.tsx` applies it before first paint.
 - Download links point at GitHub release assets
-  (`releases/latest/download/@open.eye.chart/workspace-macos-{arm64,x86_64}.dmg`) — never
+  (`releases/latest/download/open-eye-chart-macos-{arm64,x86_64}.dmg`) — never
   commit binaries into `public/`.
 - Icons: `react-icons/pi` (Phosphor) only.
 - Formatting: prettier + prettier-plugin-tailwindcss (`.prettierrc.json`); run

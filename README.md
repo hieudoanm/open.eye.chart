@@ -13,7 +13,7 @@ The implementation is ported from the ophthalmology vision games in
 ## Run
 
 ```sh
-cargo run -p @open.eye.chart/workspace
+cargo run -p open-eye-chart
 ```
 
 ## Keyboard shortcuts

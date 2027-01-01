@@ -97,12 +97,12 @@ jobs:
         if: hashFiles('packages/apps/cross/rune/Cargo.toml') != ''
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: @open.eye.chart/workspace-macos-arm64
+          name: open-eye-chart-macos-arm64
           path: |
-            target/dist/@open.eye.chart/workspace-macos-arm64.dmg
-            target/dist/@open.eye.chart/workspace-macos-arm64.dmg.sha256
-            target/dist/@open.eye.chart/workspace-macos-x86_64.dmg
-            target/dist/@open.eye.chart/workspace-macos-x86_64.dmg.sha256
+            target/dist/open-eye-chart-macos-arm64.dmg
+            target/dist/open-eye-chart-macos-arm64.dmg.sha256
+            target/dist/open-eye-chart-macos-x86_64.dmg
+            target/dist/open-eye-chart-macos-x86_64.dmg.sha256
 
   app-build-windows:
     name: App - Build (Windows ${{ matrix.target }})
@@ -142,26 +142,26 @@ jobs:
       - name: Install Rust target ${{ matrix.target }}
         if: hashFiles('packages/apps/cross/rune/Cargo.toml') != ''
         run: ovm component add --target "${{ matrix.target }}"
-      - name: Build @open.eye.chart/workspace.exe
+      - name: Build open-eye-chart.exe
         if: hashFiles('packages/apps/cross/rune/Cargo.toml') != ''
         run: |
-          cargo build --release -p @open.eye.chart/workspace --target ${{ matrix.target }}
+          cargo build --release -p open-eye-chart --target ${{ matrix.target }}
 
       - name: Checksum
         if: hashFiles('packages/apps/cross/rune/Cargo.toml') != ''
         shell: pwsh
         run: |
-          $exe = "target/${{ matrix.target }}/release/@open.eye.chart/workspace.exe"
-          $out = "target/${{ matrix.target }}/release/@open.eye.chart/workspace-windows-${{ matrix.arch }}.exe"
+          $exe = "target/${{ matrix.target }}/release/open-eye-chart.exe"
+          $out = "target/${{ matrix.target }}/release/open-eye-chart-windows-${{ matrix.arch }}.exe"
           $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower()
-          "$hash  @open.eye.chart/workspace-windows-${{ matrix.arch }}.exe" | Out-File -Encoding ascii -NoNewline "$out.sha256"
+          "$hash  open-eye-chart-windows-${{ matrix.arch }}.exe" | Out-File -Encoding ascii -NoNewline "$out.sha256"
           Copy-Item $exe $out
 
       - name: Upload artifact
         if: hashFiles('packages/apps/cross/rune/Cargo.toml') != ''
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: @open.eye.chart/workspace-windows-${{ matrix.arch }}
+          name: open-eye-chart-windows-${{ matrix.arch }}
           path: |
-            target/${{ matrix.target }}/release/@open.eye.chart/workspace-windows-${{ matrix.arch }}.exe
-            target/${{ matrix.target }}/release/@open.eye.chart/workspace-windows-${{ matrix.arch }}.exe.sha256
+            target/${{ matrix.target }}/release/open-eye-chart-windows-${{ matrix.arch }}.exe
+            target/${{ matrix.target }}/release/open-eye-chart-windows-${{ matrix.arch }}.exe.sha256

@@ -10,8 +10,8 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 cd "$ROOT/target/dist"
 gh release create "$VERSION" \
-  @open.eye.chart/workspace-macos-arm64.dmg @open.eye.chart/workspace-macos-arm64.dmg.sha256 \
-  @open.eye.chart/workspace-macos-x86_64.dmg @open.eye.chart/workspace-macos-x86_64.dmg.sha256 \
+  open-eye-chart-macos-arm64.dmg open-eye-chart-macos-arm64.dmg.sha256 \
+  open-eye-chart-macos-x86_64.dmg open-eye-chart-macos-x86_64.dmg.sha256 \
   --repo hieudoanm/open.eye.chart \
   --title "Open Eye Chart $VERSION" \
   --notes "Trackpad edges as volume and brightness dials. macOS Apple Silicon build — early, unsigned: right-click → Open on first launch."

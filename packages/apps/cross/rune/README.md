@@ -1,4 +1,4 @@
-# @open.eye.chart/workspace (Rune shell)
+# open-eye-chart (Rune shell)
 
 The native desktop app: a quiet, keyboard-driven window that renders
 interactive visual-acuity charts for self-testing at home. Built with Rune +
@@ -14,7 +14,7 @@ Three chart kinds, one keystroke apart:
 ## Run
 
 ```sh
-cargo run -p @open.eye.chart/workspace
+cargo run -p open-eye-chart
 ```
 
 ## Controls

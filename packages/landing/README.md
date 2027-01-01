@@ -1,4 +1,4 @@
-# @open.eye.chart/landing
+# open-eye-chart-landing
 
 The Open Eye Chart landing page — Next.js static export, Tailwind CSS v4,
 DaisyUI 5. Deployed to GitHub Pages at
@@ -21,9 +21,9 @@ pnpm lint && pnpm typecheck
 
 Single page, flat and monochrome: black/white neutrals with a single accent —
 blue in the light theme, red in the dark theme
-(`@open.eye.chart/workspace-light`/`@open.eye.chart/workspace-dark` in `src/app/globals.css`). Fully
+(`open-eye-chart-light`/`open-eye-chart-dark` in `src/app/globals.css`). Fully
 rounded buttons, no shadows, no outline buttons. Theme toggle persists to
 `localStorage` and is applied before first paint by an inline script.
 
-Downloads are served from GitHub Releases (`@open.eye.chart/workspace-macos-arm64.dmg`,
-`@open.eye.chart/workspace-macos-x86_64.dmg`); nothing binary lives in this package.
+Downloads are served from GitHub Releases (`open-eye-chart-macos-arm64.dmg`,
+`open-eye-chart-macos-x86_64.dmg`); nothing binary lives in this package.
