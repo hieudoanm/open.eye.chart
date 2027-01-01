@@ -41,9 +41,9 @@ jobs:
             echo "::warning::No successful ci-cross-rune run found; skipping these artifacts"
             exit 0
           fi
-          gh run download "${run_id}" --name open-eye-chart-macos-arm64 --dir dist
-          gh run download "${run_id}" --name open-eye-chart-windows-x86_64 --dir dist
-          gh run download "${run_id}" --name open-eye-chart-windows-arm64 --dir dist
+          gh run download "${run_id}" --name @open.eye.chart/workspace-macos-arm64 --dir dist
+          gh run download "${run_id}" --name @open.eye.chart/workspace-windows-x86_64 --dir dist
+          gh run download "${run_id}" --name @open.eye.chart/workspace-windows-arm64 --dir dist
 
       - name: Delete existing latest release
         env:

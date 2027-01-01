@@ -18,7 +18,7 @@ cargo build --workspace
 cargo test --workspace
 cargo clippy --workspace --all-targets -- -D warnings
 cargo fmt --all -- --check
-cargo run -p open-eye-chart
+cargo run -p @open.eye.chart/workspace
 ```
 
 ## Conventions

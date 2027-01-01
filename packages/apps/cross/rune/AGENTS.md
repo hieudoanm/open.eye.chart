@@ -6,9 +6,9 @@ and rendering; the charts themselves are owned by `eye-core`.
 ## Commands
 
 ```sh
-cargo run -p open-eye-chart            # launch the app
-cargo build -p open-eye-chart
-cargo clippy -p open-eye-chart --all-targets -- -D warnings
+cargo run -p @open.eye.chart/workspace            # launch the app
+cargo build -p @open.eye.chart/workspace
+cargo clippy -p @open.eye.chart/workspace --all-targets -- -D warnings
 cargo fmt --check
 ```
 
@@ -31,5 +31,5 @@ cargo fmt --check
 
 ## Validation
 
-`cargo clippy -p open-eye-chart --all-targets -- -D warnings` +
+`cargo clippy -p @open.eye.chart/workspace --all-targets -- -D warnings` +
 `cargo fmt --check` green; headless captures render both themes.
