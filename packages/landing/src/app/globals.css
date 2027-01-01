@@ -2,13 +2,13 @@
 
 @plugin 'daisyui' {
   themes:
-    open-eye-chart-light --default,
-    open-eye-chart-dark;
+    @open.eye.chart/workspace-light --default,
+    @open.eye.chart/workspace-dark;
 }
 
 /* Light: black on white, blue only where something should pop. */
 @plugin 'daisyui/theme' {
-  name: 'open-eye-chart-light';
+  name: '@open.eye.chart/workspace-light';
   color-scheme: light;
   --color-base-100: oklch(100% 0 0);
   --color-base-200: oklch(97% 0 0);
@@ -42,7 +42,7 @@
 
 /* Dark: white on black, red only where something should pop. */
 @plugin 'daisyui/theme' {
-  name: 'open-eye-chart-dark';
+  name: '@open.eye.chart/workspace-dark';
   color-scheme: dark;
   --color-base-100: oklch(10% 0 0);
   --color-base-200: oklch(16% 0 0);
@@ -86,9 +86,9 @@ section[id] {
 .theme-icon-sun {
   display: none;
 }
-[data-theme='open-eye-chart-dark'] .theme-icon-sun {
+[data-theme='@open.eye.chart/workspace-dark'] .theme-icon-sun {
   display: block;
 }
-[data-theme='open-eye-chart-dark'] .theme-icon-moon {
+[data-theme='@open.eye.chart/workspace-dark'] .theme-icon-moon {
   display: none;
 }
